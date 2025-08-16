@@ -1,0 +1,98 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Navbar */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background-color: rgba(0, 0, 0, 0.3);
+  transition: background-color 0.6s ease, box-shadow 0.6s ease;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+nav.scrolled {
+  background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Logo */
+.logo {
+  color: rgb(8, 8, 8);
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Menu Items */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  position: relative;
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  padding: 5px;
+  transition: color 0.3s ease;
+}
+
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -3px;
+  left: 0;
+  background: linear-gradient(90deg, #ff6a00, #ee0979);
+  transition: width 0.4s ease;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+nav ul li a:hover {
+  color: #ffcc70;
+}
+
+/* Scroll Message */
+#scrollMessage {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50px);
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  color: white;
+  padding: 10px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  z-index: 999;
+}
+
+#scrollMessage.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Content */
+.content {
+  height: 2000px;
+  background: linear-gradient(135deg, #e0f2f1, #80deea, #26c6da);
+  padding-top: 120px;
+  text-align: center;
+}
